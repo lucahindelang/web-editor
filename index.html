@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>JavaScript Console</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="panel ide">
+        <header class="topbar">
+          <div class="brand">
+            <span class="brand-mark">JS</span>
+            <div><p class="eyebrow">Web Playground</p><h1>JavaScript Console</h1></div>
+          </div>
+          <div class="toolbar">
+            <label class="example-label">Beispiel
+              <select id="exampleSelect" aria-label="Beispiel auswählen">
+                <option value="basics">Grundlagen</option>
+                <option value="arrays">Arrays &amp; Objekte</option>
+                <option value="async">Async / Await</option>
+                <option value="dom">DOM &amp; Events</option>
+              </select>
+            </label>
+            <button id="loadBtn" class="secondary" type="button">Laden</button>
+            <button id="clearBtn" class="secondary" type="button">Konsole leeren</button>
+            <button id="runBtn" type="button"><span aria-hidden="true">▶</span> Ausführen</button>
+          </div>
+        </header>
+
+        <div class="workspace">
+          <section class="editor-panel" aria-label="JavaScript Editor">
+            <div class="section-bar">
+              <div class="file-tab"><span class="js-dot">JS</span> playground.js <i id="dirtyMark" title="Ungespeicherte Änderung"></i></div>
+              <span class="shortcut">Strg + Enter</span>
+            </div>
+            <div class="editor-wrap">
+              <pre id="lineNumbers" class="line-numbers" aria-hidden="true">1</pre>
+              <textarea id="codeEditor" spellcheck="false" wrap="off" aria-label="JavaScript Code" autocomplete="off"></textarea>
+            </div>
+            <footer class="statusbar">
+              <span id="cursorStatus">Zeile 1, Spalte 1</span>
+              <span>JavaScript · UTF-8 · automatisch gespeichert</span>
+            </footer>
+          </section>
+
+          <div id="verticalResizer" class="resizer resizer-vertical" role="separator" aria-label="Breite von Editor und Ausgabe ändern" aria-orientation="vertical" tabindex="0"></div>
+
+          <section class="results" aria-label="Ausgabe">
+            <div class="preview-panel">
+              <div class="section-bar"><strong>Vorschau</strong><span id="runStatus" class="run-status">Bereit</span></div>
+              <iframe id="preview" title="JavaScript Vorschau" sandbox="allow-scripts"></iframe>
+            </div>
+            <div id="horizontalResizer" class="resizer resizer-horizontal" role="separator" aria-label="Höhe von Vorschau und Konsole ändern" aria-orientation="horizontal" tabindex="0"></div>
+            <div class="console-panel">
+              <div class="section-bar"><strong>Konsole</strong><span id="consoleCount">0 Ausgaben</span></div>
+              <div id="consoleOutput" class="console-output" role="log" aria-live="polite">
+                <div class="console-empty">Code mit <kbd>Strg</kbd> + <kbd>Enter</kbd> ausführen.</div>
+              </div>
+              <form id="commandForm" class="command-line">
+                <span aria-hidden="true">›</span>
+                <input id="commandInput" type="text" autocomplete="off" spellcheck="false" placeholder="JavaScript-Ausdruck eingeben …" aria-label="Konsolenbefehl" />
+              </form>
+            </div>
+          </section>
+        </div>
+      </section>
+    </main>
+    <script src="app.js"></script>
+  </body>
+</html>
