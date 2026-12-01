@@ -135,4 +135,6 @@ body.resizing iframe, body.resizing-horizontal iframe { pointer-events: none; }
   .console-panel { height: 34vh; border-top: 1px solid var(--line); }
   .statusbar #langStatus { display: none; }
   button, select, .toggle { min-height: 40px; } /* größere Touch-Ziele */
+  select, .command-line input { font-size: 16px !important; } /* kein Auto-Zoom auf iOS */
+  .command-line { flex-basis: 44px; }
 }
